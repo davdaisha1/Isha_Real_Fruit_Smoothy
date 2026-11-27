@@ -1,0 +1,208 @@
+:root {
+  --u: 1px;
+  --fy: 0px;
+  --plum: #2A1E36;
+  --plum-soft: #635473;
+  --cream: #FFFDFB;
+  --cream-alt: #F8F4F1;
+  --active-bg: #C2B0DC;
+  --border-soft: rgba(42, 30, 54, 0.09);
+  --shadow-card: 0 18px 44px rgba(42, 30, 54, 0.07);
+  --shadow-float: 0 24px 60px rgba(42, 30, 54, 0.16);
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cream);
+  color: var(--plum);
+  font-family: 'Poppins', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--cream);
+  color: var(--plum);
+  overflow-x: hidden;
+}
+
+button, a, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+.section {
+  position: relative;
+  z-index: 10;
+  padding: clamp(72px, 9vw, 120px) clamp(18px, 4vw, 52px);
+}
+
+.section-alt {
+  background: var(--cream-alt);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--plum);
+  background: var(--active-bg);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  transition: background 0.4s ease;
+}
+
+.section-title {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  font-size: clamp(15px, 1.3vw, 17px);
+  color: var(--plum-soft);
+  max-width: 620px;
+  line-height: 1.65;
+}
+
+/* Marquee */
+.marquee-wrap {
+  background: var(--plum);
+  color: #FFFFFF;
+  padding: 15px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 38px;
+  animation: marqueeRun 28s linear infinite;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+@keyframes marqueeRun {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes fruitBob {
+  from { transform: translateY(calc(-7 * var(--u))) rotate(calc(var(--rot, 0deg) - 3deg)); }
+  to   { transform: translateY(calc(7 * var(--u))) rotate(calc(var(--rot, 0deg) + 3deg)); }
+}
+
+/* Scroll Parallax Fruit Trail */
+.scroll-fruit-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+  transition: opacity 0.45s ease;
+  opacity: 0;
+}
+
+.scroll-fruit-layer.is-visible {
+  opacity: 0.85;
+}
+
+.scroll-sprite-fruit {
+  position: absolute;
+  background-repeat: no-repeat;
+  will-change: transform;
+  filter: drop-shadow(0 18px 28px rgba(42, 30, 54, 0.15));
+}
+
+@media (max-width: 768px) {
+  .scroll-fruit-layer {
+    opacity: 0.45;
+  }
+  .scroll-sprite-fruit {
+    transform-origin: center;
+    scale: 0.65;
+  }
+}
+
+/* Scroll-reactive Fresh Lab */
+.lab-bottle-tilt {
+  position: relative;
+  z-index: 3;
+  will-change: transform;
+  transition: transform 0.12s linear;
+}
+
+.lab-orbit-fruit {
+  position: absolute;
+  z-index: 2;
+  will-change: transform;
+  transition: transform 0.12s linear;
+}
+
+/* Scroll reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Toast */
+.toast-box {
+  position: fixed;
+  bottom: 26px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--plum);
+  color: #FFFFFF;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 220;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 14px 34px rgba(42, 30, 54, 0.28);
+  transition: all 0.3s ease;
+}
+
+.toast-box.is-shown {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
